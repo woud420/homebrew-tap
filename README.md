@@ -1,5 +1,33 @@
 # woud420 Homebrew tap
 
+## Code Review Graph
+
+Install the [native Rust build](https://github.com/woud420/code-review-graph/releases) on Apple Silicon or x86-64 Linux.
+
+```sh
+brew install woud420/tap/code-review-graph
+brew test woud420/tap/code-review-graph
+brew update
+brew upgrade woud420/tap/code-review-graph
+```
+
+This installs `code-review-graph`, `crg-daemon` and `crg-render-pr-comment`
+with the full grammar pack. Python is optional and the separate local
+embedding builds remain available as workflow artifacts. For Codex, use the
+absolute path printed by `echo "$(brew --prefix)/bin/code-review-graph"`
+and the argument `serve`. Check `command -v code-review-graph` for an
+older executable earlier on PATH.
+
+The [updater](https://github.com/woud420/homebrew-tap/actions/workflows/update-code-review-graph.yml)
+checks for new stable `native-vMAJOR.MINOR.PATCH.BUILD` releases every six
+hours and on manual dispatch. The last number distinguishes builds of
+the same CLI version. Updates require matching release digests and
+`SHA256SUMS`, followed by tests on both platforms. Only the final job
+can commit the tested formula to this tap. It uses the tap's own workflow
+token. Run `brew uninstall woud420/tap/code-review-graph` to remove it.
+
+## Kickstart
+
 Homebrew distribution for [kickstart](https://github.com/woud420/kickstart),
 the deterministic repository scaffolding CLI.
 
@@ -28,7 +56,7 @@ Release builds enable pseudonymous telemetry by default. Run
 `kickstart telemetry disable` to opt out. Package smoke tests set
 `KICKSTART_TELEMETRY_DISABLED=1`.
 
-## Maintenance
+### Kickstart maintenance
 
 The upstream release workflow generates the formula from all three release
 archives and checksums, tests package installation, scaffolding, ownership

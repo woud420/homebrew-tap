@@ -22,3 +22,18 @@ jobs:
       - uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c
       - name: Validate formula and package lifecycle
         run: bash scripts/smoke-homebrew.sh Formula/kickstart.rb
+
+  code-review-graph:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c
+      - name: Validate the native formula and package lifecycle
+        run: bash scripts/smoke-code-review-graph.sh Formula/code-review-graph.rb
