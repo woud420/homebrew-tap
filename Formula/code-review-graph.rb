@@ -1,15 +1,15 @@
 class CodeReviewGraph < Formula
   desc "Build and query a local code graph for code review"
   homepage "https://github.com/woud420/code-review-graph"
-  version "2.4.0.1"
+  version "2.4.0.2"
   license "MIT"
 
   if OS.mac?
-    url "https://github.com/woud420/code-review-graph/releases/download/native-v2.4.0.1/code-review-graph-macOS-ARM64.tar.gz"
-    sha256 "8a5a4ebca8192c5f9bd746e2483425989f41601a1a134688573825069b1e43d7"
+    url "https://github.com/woud420/code-review-graph/releases/download/native-v2.4.0.2/code-review-graph-macOS-ARM64.tar.gz"
+    sha256 "e2b34edf634bce8aecaa312b49833049616dcb3d09f578bc8cad67a37f90089d"
   else
-    url "https://github.com/woud420/code-review-graph/releases/download/native-v2.4.0.1/code-review-graph-Linux-X64.tar.gz"
-    sha256 "d99da13ff86c8f1bfb12430cf4f640fd5c88d4c92209a33cce9032b9ca086fed"
+    url "https://github.com/woud420/code-review-graph/releases/download/native-v2.4.0.2/code-review-graph-Linux-X64.tar.gz"
+    sha256 "e52a2e213b7c0193205a1e805b80f28bbeec839ce568a3b84ba3283aaeeaec74"
   end
 
   on_macos do
