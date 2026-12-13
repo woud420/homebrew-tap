@@ -14,6 +14,7 @@ if brew list --versions kickstart >/dev/null 2>&1; then
 fi
 
 scratch="$(mktemp -d)"
+export XDG_CONFIG_HOME="$scratch/config"
 tap="$(brew --repository)/Library/Taps/kickstart-ci/homebrew-tap"
 if [[ -e "$tap" ]]; then
   echo "Refusing to replace an existing kickstart-ci/tap checkout." >&2
@@ -29,6 +30,9 @@ trap cleanup EXIT
 mkdir -p "$tap/Formula"
 git -C "$tap" init --quiet
 git -C "$tap" remote add origin https://github.com/woud420/homebrew-tap
+if brew help trust >/dev/null 2>&1; then
+  brew trust kickstart-ci/tap
+fi
 
 if [[ -n "$previous" ]]; then
   cp "$previous" "$tap/Formula/kickstart.rb"
